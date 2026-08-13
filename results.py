@@ -100,6 +100,9 @@ total = 0
 
 with torch.no_grad():
   for inputs, labels in test_data_loader:
+    inputs = inputs.to(device)
+    labels = labels.to(device)
+
     outputs = model(inputs)
 
     _, predicted = torch.max(outputs, 1)
